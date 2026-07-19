@@ -1,0 +1,23 @@
+name: Privacy question
+description: Ask a question about the LAzy Note privacy policy.
+title: "[Privacy] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Do not include note text, API keys, credentials,
+        device identifiers, or other private information.
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: Describe the policy question without including private data.
+    validations:
+      required: true
+  - type: checkboxes
+    id: public-content
+    attributes:
+      label: Public content confirmation
+      options:
+        - label: I have removed note text, credentials, and other private information.
+          required: true
