@@ -3,7 +3,16 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="lazynote-policy-version" content="2026-07-19-v1">
+    <meta name="lazynote-policy-version" content="2026-07-31-v2">
+    <meta name="lazynote-qwen35-model" content="qwen3.5-4b-q4_k_m">
+    <meta name="lazynote-qwen35-download-bytes" content="3013027808">
+    <meta name="lazynote-qwen35-analysis-mode" content="assisted_beta">
+    <meta name="lazynote-qwen35-routing" content="cloud_then_qwen35_then_local_rule_fallback">
+    <meta name="lazynote-qwen35-activation" content="verified_beta_model_and_explicit_opt_in_v2">
+    <meta name="lazynote-qwen35-category-persistence" content="persisted_user_editable">
+    <meta name="lazynote-qwen35-tag-persistence" content="persisted_pending_user_approval">
+    <meta name="lazynote-qwen35-max-pending-proposals" content="3">
+    <meta name="lazynote-qwen35-manual-diagnostics" content="non_persisting">
     <meta name="color-scheme" content="light dark">
     <title>LAzy Note 개인정보 처리방침</title>
     <style>
@@ -58,7 +67,7 @@
     <header>
       <div class="brand">LAzy Note</div>
       <h1>개인정보 처리방침</h1>
-      <p class="updated">최종 업데이트: 2026년 7월 19일</p>
+      <p class="updated">최종 업데이트: 2026년 7월 31일</p>
       <p class="summary">LAzy Note는 메모를 기본적으로 기기에 저장하며 광고, 추적 또는 분석 SDK를 사용하지 않습니다.</p>
     </header>
     <main>
@@ -68,8 +77,8 @@
       </section>
       <section>
         <h2>2. 온디바이스 AI</h2>
-        <p>사용자가 명시적으로 요청하면 약 397MB의 Qwen 모델 파일을 고정된 Hugging Face 주소에서 다운로드합니다. 메모 본문과 embedding은 모델 다운로드 서버로 전송되지 않으며 분류는 기기에서 처리됩니다.</p>
-        <p>다운로드 과정에서 서버는 일반적인 네트워크 요청 정보(예: IP 주소)를 처리할 수 있습니다. 모델을 삭제해도 메모와 사용자가 직접 수정한 분류는 유지됩니다.</p>
+        <p>사용자가 Qwen3.5 내부 assisted Beta에서 명시적으로 요청하면 Qwen3.5 4B Q4_K_M 모델 파일(3,013,027,808 bytes, 약 3.01 GB)을 고정된 Hugging Face 주소에서 다운로드합니다. Drop 본문은 모델 다운로드 서버로 전송되지 않으며 추론은 기기에서 처리됩니다. 검증된 Beta 모델과 명시적 사용 동의가 모두 있어야 분석이 활성화됩니다. Cloud AI가 사용 가능하면 우선 처리하고, 그렇지 않으면 Qwen3.5와 로컬 규칙 순서로 분석합니다.</p>
+        <p>카테고리 제안은 기기에 저장되며 사용자가 변경하거나 해제할 수 있습니다. 최대 3개의 Qwen 태그 제안만 승인 대기로 저장됩니다. 태그 제안은 사용자가 승인하기 전까지 적용되지 않습니다. 승인 전에는 새 태그도 생성되지 않습니다. Qwen3.5가 생성한 태그는 자동으로 지정되지 않고, 할 일/일정과 자동 시스템 태그는 로컬 규칙이 처리합니다. 수동 진단 결과는 저장되지 않습니다. 다운로드 과정에서 서버는 일반적인 네트워크 요청 정보(예: IP 주소)를 처리할 수 있습니다.</p>
       </section>
       <section>
         <h2>3. 선택형 Cloud AI</h2>
@@ -96,15 +105,15 @@
 
       <section class="language-separator" lang="en">
         <h1>Privacy Policy</h1>
-        <p class="updated">Last updated: July 19, 2026</p>
+        <p class="updated">Last updated: July 31, 2026</p>
         <p class="summary">LAzy Note stores notes on your device by default and does not use advertising, tracking, or analytics SDKs.</p>
 
         <h2>1. Data stored on your device</h2>
         <p>Note text, categories, action candidates, and settings are stored in the app's local database or the operating system's secure storage. The LAzy Note developer cannot access this data.</p>
 
         <h2>2. On-device AI</h2>
-        <p>When you explicitly request it, the app downloads an approximately 397MB Qwen model from a pinned Hugging Face URL. Note text and embeddings are not sent to the model host. Classification runs on your device.</p>
-        <p>The host may process ordinary network request information, such as an IP address, during download. Deleting the model does not delete your notes or manual category corrections.</p>
+        <p>When you explicitly request it in the internal Qwen3.5 assisted Beta, the app downloads the pinned Qwen3.5 4B Q4_K_M model (3,013,027,808 bytes, approximately 3.01 GB) from Hugging Face. Drop text is not sent to the model host, and inference runs on your device. A verified Beta model and explicit opt-in are both required to activate analysis. Cloud AI takes precedence when available; otherwise analysis proceeds through Qwen3.5 and then the local-rule fallback.</p>
+        <p>Category suggestions are stored on device and can be changed or removed. Up to three Qwen tag proposals are stored pending approval. Tag proposals are not applied until you approve them. No new tag is created before approval. Qwen3.5-generated tags are never assigned automatically; local rules retain Task/Event and automatic system-tag behavior. Manual diagnostic results are not persisted. The host may process ordinary network request information, such as an IP address, during download.</p>
 
         <h2>3. Optional Cloud AI</h2>
         <p>Cloud AI classification is off by default. Note text is sent to the OpenAI API only after you provide your own API key and enable the feature.</p>
